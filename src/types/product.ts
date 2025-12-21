@@ -15,3 +15,14 @@ export interface ProductDetailDto {
   reviewComments: string[];
   liked: boolean;
 }
+
+/**
+ * 상품 리뷰 인터페이스 (Phase 1에서 사용 예정)
+ */
+export interface Review {
+  id?: number; // 선택적: 고유 식별자
+  content: string; // 리뷰 내용
+  author?: string; // 작성자 (선택적)
+  rating?: number; // 별점 (1-5, 선택적)
+  date?: string; // 작성일 (ISO 8601, 선택적)
+}

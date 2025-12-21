@@ -1,12 +1,6 @@
 import ProductCard from '@/components/products/ProductCard'
 import { createFileRoute, Link } from '@tanstack/react-router'
-
-export type ProductDto = {
-    productId: number
-    title: string
-    price: number
-    image: string
-}
+import type { ProductDetailDto } from '@/types/product'
 
 export const Route = createFileRoute('/product/list')({
     loader: async () => {
@@ -14,30 +8,30 @@ export const Route = createFileRoute('/product/list')({
         await new Promise((r) => setTimeout(r, 200))
 
         return Array.from({ length: 10 }).map((_, i) => ({
-            productId: i + 1,
-            title: `Product ${i + 1}`,
+            id: i + 1,
+            name: `Product ${i + 1}`,
             price: 10000 * (i + 1),
-            image: 'https://via.placeholder.com/300',
+            imageUrls: ['https://via.placeholder.com/300'],
         }))
     },
     component: ProductList,
 })
 
 function ProductList() {
-    const products = Route.useLoaderData() as ProductDto[]
+    const products = Route.useLoaderData() as ProductDetailDto[]
 
     return (
         <>
             <div className='bg-primary-foreground items-center px-6'>
                 <div className="flex flex-wrap gap-4 p-4">
                     {products.map((p) => (
-                        <div key={p.productId} className="w-64">
+                        <div key={p.id} className="w-64">
                             <Link
                                 to="/product/$productId"
-                                params={{ productId: String(p.productId) }}
+                                params={{ productId: String(p.id) }}
                             >
-                                <ProductCard {...p} />
-                                <div className="mt-2">{p.title}</div>
+                                <ProductCard product={p} />
+                                <div className="mt-2">{p.name}</div>
                             </Link>
                         </div>
                     ))}

@@ -20,7 +20,6 @@ export default function Header() {
     document.documentElement.classList.toggle("dark", newTheme === "dark");
     localStorage.setItem("theme", newTheme);
   };
-  console.log(theme)
   return (
     <>
       <header className="w-full bg-background text-foreground">

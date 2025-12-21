@@ -24,7 +24,7 @@ export function ProductGallery({ images }: Props) {
                                 <img
                                     src={src}
                                     alt={`product-image-${idx}`}
-                                    className="h-[420px] w-full object-cover"
+                                    className="h-96 w-full object-cover"
                                 />
                             </div>
                         </CarouselItem>
